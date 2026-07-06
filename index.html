@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handbuch: Sortieren, Suchen & Verkettete Listen</title>
+    <!-- Tailwind CSS laden -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen selection:bg-indigo-500 selection:text-white">
+
+    <!-- HEADER -->
+    <!-- STREAMING_CHUNK: Rendering the landing page header and intro... -->
+    <header class="relative bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 py-16 px-4 text-center border-b border-slate-800">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-indigo-500/10 via-transparent to-transparent pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase mb-4 inline-block">Interaktives Lehrportal & Algorithmen-Visualisierer</span>
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4 bg-gradient-to-r from-white via-slate-100 to-indigo-200 bg-clip-text text-transparent">Sortieren, Suchen & Verkettete Listen</h1>
+            <p class="text-base md:text-lg text-slate-400 max-w-2xl mx-auto font-light">
+                Erforsche die fundamentale Verbindung zwischen Datenorganisation (Listen), Ordnung (Sortierung) und Informationsextraktion (Suche) durch interaktive Echtzeit-Simulationen.
+            </p>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="bg-slate-950/85 backdrop-blur border-b border-slate-800 sticky top-0 z-50 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 flex flex-wrap justify-center gap-1 md:gap-4 py-3">
+            <a href="#symbiosis" class="px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold text-slate-400 hover:bg-slate-800 hover:text-white transition-all">Die Symbiose</a>
+            <a href="#datastructures" class="px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold text-slate-400 hover:bg-slate-800 hover:text-white transition-all">1. Listen (Singly vs. Doubly)</a>
+            <a href="#sorting" class="px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold text-slate-400 hover:bg-slate-800 hover:text-white transition-all">2. Sortierverfahren</a>
+            <a href="#searching" class="px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold text-slate-400 hover:bg-slate-800 hover:text-white transition-all">3. Suchverfahren</a>
+            <a href="#sandbox" class="px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 hover:bg-indigo-500/20 transition-all">🎯 Live Sandbox</a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-6xl mx-auto px-4 py-12 space-y-16">
+
+        <!-- INTRO: THE SYMBIOSIS -->
+        <!-- STREAMING_CHUNK: Explaining the architectural connection between sorting and searching... -->
+        <section id="symbiosis" class="bg-slate-950 p-8 rounded-2xl border border-slate-800 shadow-xl scroll-mt-20">
+            <h2 class="text-2xl font-bold text-white border-l-4 border-indigo-500 pl-4 mb-4">Das magische Dreieck der Informatik</h2>
+            <p class="text-slate-300 leading-relaxed mb-6">
+                Warum gehören Datenstrukturen (wie verkettete Listen), Sortier- und Suchalgorithmen zusammen? Ganz einfach: Sie bedingen einander. Wie effizient du eine Information suchen kannst, hängt davon auf, wie deine Daten im Speicher organisiert (Datenstruktur) und ob sie geordnet sind (Sortierung).
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+                <div class="bg-slate-900 p-5 rounded-xl border border-slate-800/85">
+                    <h3 class="font-bold text-indigo-400 mb-2 flex items-center gap-2">
+                        <span>📦</span> 1. Die Struktur (Listen)
+                    </h3>
+                    <p class="text-slate-400">
+                        In einem <strong>Array</strong> liegen alle Elemente nebeneinander; wir können direkt auf Element 100 springen. In einer <strong>verketteten Liste</strong> müssen wir uns vom Start mühsam durchhangeln. Das beeinflusst, welche Such- und Sortierprozesse überhaupt möglich sind.
+                    </p>
+                </div>
+                <div class="bg-slate-900 p-5 rounded-xl border border-slate-800/85">
+                    <h3 class="font-bold text-indigo-400 mb-2 flex items-center gap-2">
+                        <span>⚡</span> 2. Die Ordnung (Sortierung)
+                    </h3>
+                    <p class="text-slate-400">
+                        Das Sortieren von Daten bringt Struktur in das Chaos. Unsortierte Daten zu durchsuchen zwingt uns, jedes einzelne Element anzuschauen. Sortierte Daten erlauben es uns, riesige Datenmengen in Millisekunden strategisch zu filtern.
+                    </p>
+                </div>
+                <div class="bg-slate-900 p-5 rounded-xl border border-slate-800/85">
+                    <h3 class="font-bold text-indigo-400 mb-2 flex items-center gap-2">
+                        <span>🔍</span> 3. Das Finden (Suche)
+                    </h3>
+                    <p class="text-slate-400">
+                        Ohne vorherige Sortierung benötigt die Suche in einer Liste mit 1 Million Einträgen im Schnitt 500.000 Schritte (Lineare Suche). Sortieren wir die Liste vorher, finden wir jeden Eintrag in maximal 20 Schritten (Binäre Suche)!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: DATA STRUCTURES (SINGLY VS DOUBLY LINKED LISTS) -->
+        <!-- STREAMING_CHUNK: Coding theory and structural diagrams for Linked Lists... -->
+        <section id="datastructures" class="bg-slate-950 p-8 rounded-2xl border border-slate-800 shadow-xl scroll-mt-20">
+            <div class="mb-6">
+                <span class="text-xs text-indigo-400 font-bold uppercase tracking-wider">Teil 1</span>
+                <h2 class="text-2xl font-bold text-white mt-1">Einfach- vs. Doppelt-Verkettete Listen</h2>
+            </div>
+            
+            <p class="text-slate-300 leading-relaxed mb-6">
+                Klassische Arrays benötigen einen zusammenhängenden Block im Arbeitsspeicher. **Verkettete Listen (Linked Lists)** hingegen verteilen ihre Elemente ("Knoten") kreuz und quer im RAM. Jeder Knoten enthält seine Nutzdaten und einen Zeiger (Pointer) auf den nächsten Speicherplatz.
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-slate-200">Einfach-verkettete Liste (Singly Linked List)</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Jeder Knoten besitzt genau eine Referenz: <code>next</code>. Wir können uns nur vorwärts durch die Liste bewegen. Wenn wir am Ende sind, gibt es keinen Weg zurück, außer wir fangen ganz von vorne (am <code>Head</code>) an.
+                    </p>
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-xs code-font text-indigo-300">
+                        <span class="text-slate-500">// Singly Node</span><br>
+                        class Node {<br>
+                        &nbsp;&nbsp;constructor(value) {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;this.value = value;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;this.next = null;<br>
+                        &nbsp;&nbsp;}<br>
+                        }
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-slate-200">Doppelt-verkettete Liste (Doubly Linked List)</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Jeder Knoten besitzt zwei Referenzen: <code>next</code> (vorwärts) und <code>prev</code> (rückwärts). Das ermöglicht bidirektionale Navigation. Das Löschen von Knoten ist dadurch extrem einfach, da man den Vorgänger direkt kennt, verbraucht aber mehr Arbeitsspeicher.
+                    </p>
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-xs code-font text-indigo-300">
+                        <span class="text-slate-500">// Doubly Node</span><br>
+                        class DoublyNode {<br>
+                        &nbsp;&nbsp;constructor(value) {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;this.value = value;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;this.next = null;<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;this.prev = null;<br>
+                        &nbsp;&nbsp;}<br>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISUALIZER CONTAINER FOR LINKED LISTS -->
+            <!-- STREAMING_CHUNK: Building the interactive linked list visualizer layout... -->
+            <div class="bg-slate-900 p-6 rounded-xl border border-slate-800 space-y-6">
+                <div class="flex justify-between items-center border-b border-slate-800 pb-4">
+                    <div>
+                        <h4 class="font-bold text-slate-200">Interaktiver Listen-Visualisierer</h4>
+                        <p class="text-xs text-slate-500">Erzeuge Knoten und beobachte, wie sich Zeiger (Pointer) verhalten</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="setListType('singly')" id="btn-list-singly" class="px-3 py-1 rounded text-xs font-bold transition-all bg-indigo-600 text-white">Einfach-verkettet</button>
+                        <button onclick="setListType('doubly')" id="btn-list-doubly" class="px-3 py-1 rounded text-xs font-bold transition-all bg-slate-800 text-slate-400">Doppelt-verkettet</button>
+                    </div>
+                </div>
+
+                <!-- Live Nodes Arena -->
+                <div id="list-render-area" class="min-h-32 bg-slate-950 rounded-xl p-4 flex flex-wrap items-center justify-center gap-y-8 gap-x-4 overflow-x-auto">
+                    <!-- Nodes will be rendered here dynamically -->
+                </div>
+
+                <!-- Interactive Controls -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                    <div class="bg-slate-950 p-4 rounded-lg border border-slate-800/60 space-y-3">
+                        <span class="font-semibold block text-slate-400">Hinzufügen</span>
+                        <div class="flex gap-2">
+                            <input id="list-input-val" type="number" min="1" max="99" class="w-20 bg-slate-900 border border-slate-800 rounded px-2 py-1.5 focus:outline-none focus:border-indigo-500 text-center" value="42">
+                            <button onclick="addListNode('append')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3 py-1.5 rounded transition-all flex-1">Am Ende (Append)</button>
+                        </div>
+                        <button onclick="addListNode('prepend')" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold px-3 py-1.5 rounded transition-all">Am Anfang (Prepend)</button>
+                    </div>
+
+                    <div class="bg-slate-950 p-4 rounded-lg border border-slate-800/60 space-y-3">
+                        <span class="font-semibold block text-slate-400">Entfernen & Suchen</span>
+                        <button onclick="deleteListNode('pop')" class="w-full bg-rose-950/40 hover:bg-rose-950/60 border border-rose-800/30 text-rose-300 font-bold px-3 py-1.5 rounded transition-all">Letztes Element löschen (Pop)</button>
+                        <button onclick="deleteListNode('shift')" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold px-3 py-1.5 rounded transition-all">Erstes Element löschen (Shift)</button>
+                    </div>
+
+                    <div class="bg-slate-950 p-4 rounded-lg border border-slate-800/60 flex flex-col justify-between">
+                        <div>
+                            <span class="font-semibold block text-slate-400 mb-2">Erklärung zum Zustand:</span>
+                            <p id="list-status-text" class="text-slate-400 leading-relaxed text-[11px]">
+                                Die Liste ist derzeit leer. Füge Knoten hinzu, um Pointer-Strukturen zu analysieren.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: SORTING ALGORITHMS (BUBBLESORT VS SHELLSORT) -->
+        <!-- STREAMING_CHUNK: Providing theory and code for BubbleSort and ShellSort... -->
+        <section id="sorting" class="bg-slate-950 p-8 rounded-2xl border border-slate-800 shadow-xl scroll-mt-20">
+            <div class="mb-6">
+                <span class="text-xs text-indigo-400 font-bold uppercase tracking-wider">Teil 2</span>
+                <h2 class="text-2xl font-bold text-white mt-1">Sortierverfahren: BubbleSort vs. ShellSort</h2>
+            </div>
+
+            <p class="text-slate-300 leading-relaxed mb-6">
+                Das Sortieren von Arrays ist eine der ältesten Disziplinen der Informatik. Es gibt Dutzende Ansätze. Wir vergleichen hier das einfachste, rein pädagogische Verfahren mit einem hocheffizienten, historischen Meilenstein:
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- BubbleSort Block -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-indigo-400 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                        BubbleSort (Aufsteigende Blasen)
+                    </h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Das einfachste Prinzip: Man wandert wiederholt von links nach rechts durch das Array und vergleicht benachbarte Paare. Ist das linke Element größer als das rechte, werden sie vertauscht (Swap). Große Elemente wandern wie Seifenblasen nach ganz rechts.
+                    </p>
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-xs text-slate-400 leading-relaxed">
+                        <strong>Laufzeit (Complexity):</strong><br>
+                        Best-Case: <span class="text-indigo-400 font-semibold font-mono">O(n)</span> (wenn bereits sortiert)<br>
+                        Worst-Case: <span class="text-rose-400 font-semibold font-mono">O(n²)</span> (quadratisch - extrem ineffizient bei vielen Daten)
+                    </div>
+                    <pre class="text-xs code-font text-indigo-300"><code>function bubbleSort(arr) {
+  let len = arr.length;
+  for (let i = 0; i < len; i++) {
+    for (let j = 0; j < len - 1 - i; j++) {
+      if (arr[j] > arr[j + 1]) {
+        // Swap values
+        let temp = arr[j];
+        arr[j] = arr[j + 1];
+        arr[j + 1] = temp;
+      }
+    }
+  }
+}</code></pre>
+                </div>
+
+                <!-- ShellSort Block -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-emerald-400 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        ShellSort (Distanz-basiertes Einfügen)
+                    </h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        ShellSort (entwickelt von Donald Shell, 1959) bricht das starre Nachbarschafts-Prinzip von BubbleSort auf. Es sortiert weit voneinander entfernte Elemente zuerst, indem es das Array in virtuelle Teil-Arrays unterteilt, die durch eine Schrittweite (Gap) definiert sind. Am Ende schrumpft das Gap auf 1.
+                    </p>
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-xs text-slate-400 leading-relaxed">
+                        <strong>Laufzeit (Complexity):</strong><br>
+                        Abhängig von der Gap-Sequenz (Schrittweite).<br>
+                        Worst-Case: <span class="text-emerald-400 font-semibold font-mono">O(n log² n)</span> bis <span class="text-slate-400 font-semibold font-mono">O(n¹.⁵)</span>. Deutlich schneller als BubbleSort!
+                    </div>
+                    <pre class="text-xs code-font text-emerald-300"><code>function shellSort(arr) {
+  let n = arr.length;
+  // Gap-Sequenz schrumpfen (Halbierung)
+  for (let gap = Math.floor(n/2); gap > 0; gap = Math.floor(gap/2)) {
+    for (let i = gap; i < n; i++) {
+      let temp = arr[i];
+      let j;
+      for (j = i; j >= gap && arr[j - gap] > temp; j -= gap) {
+        arr[j] = arr[j - gap];
+      }
+      arr[j] = temp;
+    }
+  }
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- VISUAL SORTING PLAYGROUND -->
+            <!-- STREAMING_CHUNK: Designing the real-time sorting visualizer layout and bar renderer... -->
+            <div class="bg-slate-900 p-6 rounded-xl border border-slate-800 space-y-6">
+                <div class="flex flex-wrap justify-between items-center gap-4 border-b border-slate-800 pb-4">
+                    <div>
+                        <h4 class="font-bold text-slate-200">Interaktive Sortier-Sandbox</h4>
+                        <p class="text-xs text-slate-500">Generiere Daten und vergleiche die Sortierschritte visuell</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <button onclick="generateRandomSortingArray()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded font-bold transition-all">Neue Daten generieren</button>
+                        <select id="select-sort-algo" class="bg-slate-950 border border-slate-800 rounded px-3 py-1.5 focus:outline-none focus:border-indigo-500 text-slate-200">
+                            <option value="bubble">BubbleSort</option>
+                            <option value="shell">ShellSort</option>
+                        </select>
+                        <button onclick="startVisualSort()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-1.5 rounded font-bold transition-all">Sortieren starten</button>
+                    </div>
+                </div>
+
+                <!-- Array Visualizer Arena -->
+                <div class="min-h-48 bg-slate-950 rounded-xl p-6 flex items-end justify-center gap-2 relative overflow-hidden">
+                    <div id="sorting-bars-container" class="w-full max-w-xl h-40 flex items-end justify-between gap-1">
+                        <!-- Bars injected dynamically -->
+                    </div>
+                </div>
+
+                <!-- Logs and statistics -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs text-center">
+                    <div class="bg-slate-950 p-3 rounded-lg border border-slate-800/80">
+                        <span class="text-slate-500 block">Vergleiche:</span>
+                        <span id="sort-stat-comparisons" class="text-base font-bold text-indigo-400 font-mono">0</span>
+                    </div>
+                    <div class="bg-slate-950 p-3 rounded-lg border border-slate-800/80">
+                        <span class="text-slate-500 block">Vertauschungen (Swaps):</span>
+                        <span id="sort-stat-swaps" class="text-base font-bold text-emerald-400 font-mono">0</span>
+                    </div>
+                    <div class="bg-slate-950 p-3 rounded-lg border border-slate-800/80">
+                        <span class="text-slate-500 block">Aktueller Gap (ShellSort):</span>
+                        <span id="sort-stat-gap" class="text-base font-bold text-amber-400 font-mono">-</span>
+                    </div>
+                    <div class="bg-slate-950 p-3 rounded-lg border border-slate-800/80">
+                        <span class="text-slate-500 block">Status:</span>
+                        <span id="sort-stat-status" class="text-xs font-bold text-indigo-300">Bereit</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: SEARCHING ALGORITHMS (LINEAR VS BINARY SEARCH) -->
+        <!-- STREAMING_CHUNK: Structuring the Linear vs Binary search algorithms and logic theory... -->
+        <section id="searching" class="bg-slate-950 p-8 rounded-2xl border border-slate-800 shadow-xl scroll-mt-20">
+            <div class="mb-6">
+                <span class="text-xs text-indigo-400 font-bold uppercase tracking-wider">Teil 3</span>
+                <h2 class="text-2xl font-bold text-white mt-1">Suchverfahren: Linear vs. Binär (Und warum Sortierung entscheidet)</h2>
+            </div>
+
+            <p class="text-slate-300 leading-relaxed mb-6">
+                Hier schließt sich der Kreis zum Thema **Sortierung**. Unsortierte Daten zu durchsuchen ist anstrengend. Es gibt keine Abkürzung – wir müssen jedes einzelne Element vergleichen. Haben wir die Daten zuvor sortiert, eröffnet sich uns das hochperformante Prinzip der Intervallhalbierung.
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Linear Search Block -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-slate-200 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+                        Lineare Suche (Linear Search)
+                    </h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Das unkomplizierteste Prinzip überhaupt: Starte am Anfang (Index 0) und vergleiche Element für Element, bis der gesuchte Wert gefunden wurde oder das Array zu Ende ist. 
+                    </p>
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-xs text-slate-400 leading-relaxed">
+                        <strong>Laufzeit (Complexity):</strong> Best-Case: <span class="text-indigo-400 font-bold">O(1)</span>, Worst-Case: <span class="text-rose-400 font-bold">O(n)</span>.<br>
+                        <strong>Sortierung nötig?</strong> <span class="text-emerald-400 font-bold">NEIN</span>. Funktioniert auf absolut jedem ungeordneten Haufen und auf jeder Liste.
+                    </div>
+                    <pre class="text-xs code-font text-slate-300"><code>function linearSearch(arr, target) {
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] === target) {
+      return i; // Index gefunden
+    }
+  }
+  return -1; // Nicht gefunden
+}</code></pre>
+                </div>
+
+                <!-- Binary Search Block -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-indigo-400 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                        Binäre Suche (Binary Search)
+                    </h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Das Teile-und-Herrsche-Prinzip (Divide and Conquer): Schaue genau in die Mitte des Arrays. Ist dein gesuchtes Element kleiner als die Mitte, wirf die komplette rechte Hälfte weg. Ist es größer, ignoriere die linke Hälfte. Wiederhole diesen Prozess rekursiv.
+                    </p>
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-xs text-slate-400 leading-relaxed">
+                        <strong>Laufzeit (Complexity):</strong> Best-Case: <span class="text-indigo-400 font-bold">O(1)</span>, Worst-Case: <span class="text-emerald-400 font-bold">O(log n)</span>.<br>
+                        <strong>Sortierung nötig?</strong> <span class="text-rose-400 font-bold">JA, ABSOLUT!</span> Wenn die Daten nicht sortiert sind, führt dieses Prinzip in die mathematische Sackgasse.
+                    </div>
+                    <pre class="text-xs code-font text-indigo-300"><code>function binarySearch(arr, target) {
+  let left = 0;
+  let right = arr.length - 1;
+  while (left <= right) {
+    let mid = Math.floor((left + right) / 2);
+    if (arr[mid] === target) return mid;
+    if (arr[mid] < target) {
+      left = mid + 1; // Rechte Hälfte durchsuchen
+    } else {
+      right = mid - 1; // Linke Hälfte durchsuchen
+    }
+  }
+  return -1;
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- VISUAL SEARCHING PLAYGROUND -->
+            <!-- STREAMING_CHUNK: Setting up the linear vs binary search comparative playground UI... -->
+            <div class="bg-slate-900 p-6 rounded-xl border border-slate-800 space-y-6">
+                <div class="flex flex-wrap justify-between items-center gap-4 border-b border-slate-800 pb-4">
+                    <div>
+                        <h4 class="font-bold text-slate-200">Such-Simulator: Suche vergleichen</h4>
+                        <p class="text-xs text-slate-500">Verstehe grafisch, warum Binäre Suche bei sortierten Daten Kreise um die Lineare Suche zieht</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <div class="flex items-center gap-2 bg-slate-950 px-3 py-1.5 rounded border border-slate-800">
+                            <label class="text-slate-400 font-semibold">Zielwert:</label>
+                            <input id="search-target-input" type="number" class="w-16 bg-slate-900 border border-slate-800 rounded px-1 text-center font-bold text-white focus:outline-none" value="62">
+                        </div>
+                        <select id="select-search-algo" onchange="onSearchAlgoChange()" class="bg-slate-950 border border-slate-800 rounded px-3 py-1.5 focus:outline-none focus:border-indigo-500 text-slate-200">
+                            <option value="linear_unsorted">Lineare Suche (Unsortiertes Array)</option>
+                            <option value="linear_sorted">Lineare Suche (Sortiertes Array)</option>
+                            <option value="binary_sorted" selected>Binäre Suche (MUSS sortiert sein)</option>
+                        </select>
+                        <button onclick="startVisualSearch()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-1.5 rounded font-bold transition-all">Suche starten</button>
+                    </div>
+                </div>
+
+                <!-- Search Display -->
+                <div class="min-h-36 bg-slate-950 rounded-xl p-6 flex flex-wrap items-center justify-center gap-2 overflow-x-auto">
+                    <div id="search-array-container" class="flex flex-wrap gap-2 justify-center">
+                        <!-- Array blocks generated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Simulation Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-center">
+                    <div class="bg-slate-950 p-3 rounded-lg border border-slate-800/80">
+                        <span class="text-slate-500 block">Untersuchte Schritte:</span>
+                        <span id="search-stat-steps" class="text-base font-bold text-indigo-400 font-mono">0</span>
+                    </div>
+                    <div id="search-stat-ratio-container" class="bg-slate-950 p-3 rounded-lg border border-slate-800/80">
+                        <span class="text-slate-500 block">Effizienzgewinn (vs. Linear):</span>
+                        <span id="search-stat-ratio" class="text-base font-bold text-emerald-400 font-mono">-</span>
+                    </div>
+                    <div class="bg-slate-950 p-3 rounded-lg border border-slate-800/80">
+                        <span class="text-slate-500 block">Suchstatus:</span>
+                        <span id="search-stat-status" class="text-xs font-bold text-indigo-300">Bereit</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: THE ULTIMATE CHALLENGE (GAMIFIED HR RECRUITING & DATING PUZZLE) -->
+        <!-- STREAMING_CHUNK: Integrating the gamified dating and recruiting algorithm puzzle... -->
+        <section id="sandbox" class="bg-slate-950 p-8 rounded-2xl border border-slate-800 shadow-2xl scroll-mt-20 space-y-8">
+            <div>
+                <span class="bg-indigo-500/10 text-indigo-400 border border-indigo-500/30 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase inline-block">Die strategische Challenge</span>
+                <h2 class="text-2xl font-bold text-white mt-4">🎯 Deine Mission: Finde die perfekte Matching-Konstellation!</h2>
+                <p class="text-slate-400 text-sm mt-1">Übe strategisches "Gale-Shapley-Denken". Du bist HR-Matchmaker und musst freie Stellen besetzen, ohne dass Bewerber leer ausgehen.</p>
+            </div>
+
+            <div class="bg-slate-900/60 p-6 rounded-xl border border-slate-800 space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                    <div class="space-y-3">
+                        <h4 class="font-bold text-slate-200">Die Ausgangslage:</h4>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            Es gibt 3 hochspezialisierte Bewerber und 3 freie Abteilungsstellen. Jeder Bewerber darf exakt einer Abteilung zugewiesen werden.
+                        </p>
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2 text-xs">
+                            <strong class="text-slate-300">Verfügbare Scores (% Qualifikation):</strong>
+                            <ul class="list-disc pl-4 space-y-1 text-slate-400">
+                                <li><strong>Anna:</strong> WebDev (90%), Marketing (80%)</li>
+                                <li><strong>Ben:</strong> WebDev (85%) <span class="text-rose-400 font-bold">[Ben kann sonst absolut nichts!]</span></li>
+                                <li><strong>Chris:</strong> WebDev (70%), Sales (75%)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="space-y-3 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-slate-200">Die gierige Falle (Greedy Fallacy):</h4>
+                            <p class="text-slate-400 text-xs leading-relaxed">
+                                Wenn du Anna gierig ihrem besten Job (WebDev mit 90%) zuweist, bleibt für Ben keine Alternative übrig. Er wird arbeitslos, und dein System bricht zusammen! 
+                            </p>
+                            <p class="text-slate-400 text-xs leading-relaxed mt-2">
+                                Du musst ein **perfektes Matching** finden. Das bedeutet, dass *jeder* vermittelt ist, auch wenn einzelne Personen geringfügig zurückstecken müssen (z.B. Anna arbeitet im Marketing statt WebDev).
+                            </p>
+                        </div>
+                        <div class="italic text-[11px] text-slate-500 border-t border-slate-800 pt-2">
+                            * Dies illustriert das Kernprinzip der Graphentheorie für optimierte zweiseitige Märkte (Tinder, Uber, LinkedIn).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Playable Nodes Arena -->
+                <!-- STREAMING_CHUNK: Drawing candidate and job node components for interactive matching... -->
+                <div class="bg-slate-950 p-6 rounded-xl border border-slate-800">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Candidate Nodes -->
+                        <div class="text-center space-y-3">
+                            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Schritt 1: Wähle einen Bewerber</span>
+                            <div class="flex flex-col gap-3 max-w-xs mx-auto">
+                                <button onclick="selectCandidate('anna')" id="c-anna" class="w-full bg-slate-900 border border-slate-800 rounded-lg py-3 px-4 text-sm font-semibold hover:border-indigo-500 transition-all flex justify-between items-center">
+                                    <span>👩 Anna</span>
+                                    <span id="badge-anna" class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded">Unbesetzt</span>
+                                </button>
+                                <button onclick="selectCandidate('ben')" id="c-ben" class="w-full bg-slate-900 border border-slate-800 rounded-lg py-3 px-4 text-sm font-semibold hover:border-indigo-500 transition-all flex justify-between items-center">
+                                    <span>👨 Ben</span>
+                                    <span id="badge-ben" class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded">Unbesetzt</span>
+                                </button>
+                                <button onclick="selectCandidate('chris')" id="c-chris" class="w-full bg-slate-900 border border-slate-800 rounded-lg py-3 px-4 text-sm font-semibold hover:border-indigo-500 transition-all flex justify-between items-center">
+                                    <span>🧑 Chris</span>
+                                    <span id="badge-chris" class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded">Unbesetzt</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Job Nodes -->
+                        <div class="text-center space-y-3">
+                            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Schritt 2: Weise eine freie Stelle zu</span>
+                            <div class="flex flex-col gap-3 max-w-xs mx-auto">
+                                <button onclick="assignToJob('webdev')" id="j-webdev" class="w-full bg-slate-900 border border-slate-800 rounded-lg py-3 px-4 text-sm font-semibold hover:border-indigo-500 transition-all flex justify-between items-center">
+                                    <span>💻 WebDev Stelle</span>
+                                    <span id="badge-j-webdev" class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded">Frei</span>
+                                </button>
+                                <button onclick="assignToJob('marketing')" id="j-marketing" class="w-full bg-slate-900 border border-slate-800 rounded-lg py-3 px-4 text-sm font-semibold hover:border-indigo-500 transition-all flex justify-between items-center">
+                                    <span>📢 Marketing Stelle</span>
+                                    <span id="badge-j-marketing" class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded">Frei</span>
+                                </button>
+                                <button onclick="assignToJob('sales')" id="j-sales" class="w-full bg-slate-900 border border-slate-800 rounded-lg py-3 px-4 text-sm font-semibold hover:border-indigo-500 transition-all flex justify-between items-center">
+                                    <span>🤝 Sales Stelle</span>
+                                    <span id="badge-j-sales" class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded">Frei</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Check Challenge Action Bar -->
+                    <div class="border-t border-slate-800 mt-6 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
+                        <button onclick="checkRecruitingSolution()" class="w-full md:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 px-6 rounded-lg transition-all shadow-lg">Lösung überprüfen</button>
+                        <button onclick="resetRecruitingChallenge()" class="w-full md:w-auto bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-2.5 px-6 rounded-lg transition-all">Herausforderung zurücksetzen</button>
+                    </div>
+
+                    <!-- Feedback Terminal -->
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 mt-4 space-y-1">
+                        <span class="text-slate-500 font-bold uppercase tracking-wider block text-[10px]">Challenge Terminal Logs:</span>
+                        <div id="challenge-feedback-box" class="text-sm text-indigo-300 min-h-12 flex items-center code-font">
+                            Warte auf deine erste Zuweisung... Wähle links einen Kandidaten!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ALERTS & MESSAGES STYLED (No browser alerts allowed) -->
+    <div id="alert-box" class="fixed bottom-4 right-4 bg-slate-950 border border-slate-800 p-4 rounded-xl shadow-2xl max-w-sm hidden z-50">
+        <div class="flex items-start gap-3">
+            <div id="alert-icon" class="text-indigo-400 mt-0.5"></div>
+            <div>
+                <h5 id="alert-title" class="font-bold text-sm text-white">Meldung</h5>
+                <p id="alert-desc" class="text-xs text-slate-400 mt-1 leading-relaxed">Beschreibung</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC ENGINE -->
+    <!-- STREAMING_CHUNK: Initializing state parameters and lists logic... -->
+    <script>
+        // Global visual feedback systems
+        let alertTimeout;
+        function showNotification(title, desc, type = "info") {
+            const box = document.getElementById('alert-box');
+            const titleEl = document.getElementById('alert-title');
+            const descEl = document.getElementById('alert-desc');
+            const iconEl = document.getElementById('alert-icon');
+
+            titleEl.innerText = title;
+            descEl.innerText = desc;
+
+            if (type === "success") {
+                box.className = "fixed bottom-4 right-4 bg-slate-950 border border-emerald-500/30 p-4 rounded-xl shadow-2xl max-w-sm z-50 flex gap-3";
+                iconEl.innerHTML = '<svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+            } else if (type === "error") {
+                box.className = "fixed bottom-4 right-4 bg-slate-950 border border-rose-500/30 p-4 rounded-xl shadow-2xl max-w-sm z-50 flex gap-3";
+                iconEl.innerHTML = '<svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+            } else {
+                box.className = "fixed bottom-4 right-4 bg-slate-950 border border-indigo-500/30 p-4 rounded-xl shadow-2xl max-w-sm z-50 flex gap-3";
+                iconEl.innerHTML = '<svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+            }
+
+            box.classList.remove('hidden');
+            clearTimeout(alertTimeout);
+            alertTimeout = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3500);
+        }
+
+        // ==========================================
+        // 1. DATA STRUCTURES: LINKED LIST VISUALIZER
+        // ==========================================
+        let listType = 'singly'; // singly or doubly
+        let listData = [12, 45, 78]; // Initial dummy nodes
+
+        function setListType(type) {
+            listType = type;
+            document.getElementById('btn-list-singly').className = type === 'singly' 
+                ? 'px-3 py-1 rounded text-xs font-bold transition-all bg-indigo-600 text-white' 
+                : 'px-3 py-1 rounded text-xs font-bold transition-all bg-slate-800 text-slate-400';
+            document.getElementById('btn-list-doubly').className = type === 'doubly' 
+                ? 'px-3 py-1 rounded text-xs font-bold transition-all bg-indigo-600 text-white' 
+                : 'px-3 py-1 rounded text-xs font-bold transition-all bg-slate-800 text-slate-400';
+            
+            updateListVisualizer();
+            showNotification("Listenart gewechselt", `Die Visualisierung wurde auf ${type === 'singly' ? 'Einfach-' : 'Doppelt-'}verkettet angepasst.`, "info");
+        }
+
+        function addListNode(method) {
+            const valInput = document.getElementById('list-input-val');
+            const val = parseInt(valInput.value);
+            if (isNaN(val) || val < 1 || val > 99) {
+                showNotification("Fehler", "Bitte gib eine Zahl zwischen 1 und 99 ein.", "error");
+                return;
+            }
+
+            if (listData.length >= 8) {
+                showNotification("Limit erreicht", "Die Ansicht ist auf maximal 8 Knoten begrenzt, um Übersichtlichkeit zu wahren.", "error");
+                return;
+            }
+
+            if (method === 'append') {
+                listData.push(val);
+                showNotification("Knoten angehängt", `Wert ${val} wurde am Ende der Liste eingefügt.`, "success");
+            } else {
+                listData.unshift(val);
+                showNotification("Knoten vorangestellt", `Wert ${val} wurde am Anfang (Head) eingefügt.`, "success");
+            }
+
+            updateListVisualizer();
+            // Nächsten Wert zufällig variieren
+            valInput.value = Math.floor(Math.random() * 89) + 10;
+        }
+
+        function deleteListNode(method) {
+            if (listData.length === 0) {
+                showNotification("Leer", "Die verkettete Liste enthält keine Knoten mehr.", "error");
+                return;
+            }
+
+            let removedValue;
+            if (method === 'pop') {
+                removedValue = listData.pop();
+                showNotification("Knoten gelöscht", `Der letzte Knoten mit dem Wert ${removedValue} wurde gelöscht.`, "info");
+            } else {
+                removedValue = listData.shift();
+                showNotification("Knoten gelöscht", `Der erste Knoten (Head) mit dem Wert ${removedValue} wurde gelöscht.`, "info");
+            }
+
+            updateListVisualizer();
+        }
+
+        // STREAMING_CHUNK: Updating the interactive node visual rendering logic...
+        function updateListVisualizer() {
+            const area = document.getElementById('list-render-area');
+            const statusText = document.getElementById('list-status-text');
+            area.innerHTML = '';
+
+            if (listData.length === 0) {
+                area.innerHTML = '<div class="text-slate-500 italic text-sm py-4">Die Liste ist leer. Füge oben Knoten hinzu!</div>';
+                statusText.innerText = "Die Liste besitzt aktuell keine Knoten. Der Head zeigt auf 'null'.";
+                return;
+            }
+
+            listData.forEach((val, idx) => {
+                const nodeContainer = document.createElement('div');
+                nodeContainer.className = "flex items-center gap-2 animate-fade-in";
+
+                // Generate Node HTML
+                let pointerSectionHTML = '';
+                if (listType === 'singly') {
+                    pointerSectionHTML = `
+                        <div class="border-t border-slate-700 bg-slate-900/50 py-1 text-[9px] text-slate-500 font-mono tracking-tighter">
+                            next: ${idx === listData.length - 1 ? 'null' : 'Node'}
+                        </div>
+                    `;
+                } else {
+                    pointerSectionHTML = `
+                        <div class="grid grid-cols-2 border-t border-slate-700 text-[8px] text-slate-500 font-mono tracking-tighter divide-x divide-slate-700">
+                            <div class="bg-slate-900/40 py-1 px-1">prev: ${idx === 0 ? 'null' : 'Node'}</div>
+                            <div class="bg-slate-900/40 py-1 px-1">next: ${idx === listData.length - 1 ? 'null' : 'Node'}</div>
+                        </div>
+                    `;
+                }
+
+                nodeContainer.innerHTML = `
+                    <div class="flex flex-col border border-indigo-500/40 bg-slate-900 rounded-lg shadow-md w-24 text-center overflow-hidden">
+                        <div class="text-[9px] bg-indigo-950/50 py-1 border-b border-slate-800 text-indigo-400 font-mono font-bold">
+                            ${idx === 0 ? '★ HEAD' : `Knoten [${idx}]`}
+                        </div>
+                        <div class="text-lg font-bold py-3 text-slate-200 font-mono">${val}</div>
+                        ${pointerSectionHTML}
+                    </div>
+                `;
+
+                area.appendChild(nodeContainer);
+
+                // Add arrow connector if it's not the last node
+                if (idx < listData.length - 1) {
+                    const arrowContainer = document.createElement('div');
+                    arrowContainer.className = "flex flex-col items-center justify-center text-indigo-500 min-w-8";
+                    
+                    if (listType === 'singly') {
+                        arrowContainer.innerHTML = `
+                            <span class="text-lg font-extrabold">➔</span>
+                        `;
+                    } else {
+                        arrowContainer.innerHTML = `
+                            <span class="text-[11px] leading-none font-bold text-slate-500">⇄</span>
+                        `;
+                    }
+                    area.appendChild(arrowContainer);
+                }
+            });
+
+            // Update Status text
+            statusText.innerText = `Die Liste besitzt ${listData.length} Knoten. ${
+                listType === 'singly' 
+                ? "Jeder Knoten hält einen Vorwärtszeiger." 
+                : "Jeder Knoten hält bidirektionale Referenzen (Vorwärts und Rückwärts)."
+            } Der Head-Knoten zeigt auf ${listData[0]}.`;
+        }
+
+
+        // ==========================================
+        // 2. SORTING ALGORITHMS ENGINE
+        // ==========================================
+        // STREAMING_CHUNK: Setting up variables and generators for the Sorting Visualizer...
+        let sortArray = [];
+        const maxSortElements = 15;
+        let sortingComparisons = 0;
+        let sortingSwaps = 0;
+        let isSortingActive = false;
+
+        function generateRandomSortingArray() {
+            if (isSortingActive) return;
+            sortArray = [];
+            for (let i = 0; i < maxSortElements; i++) {
+                sortArray.push(Math.floor(Math.random() * 85) + 15); // Random heights
+            }
+            sortingComparisons = 0;
+            sortingSwaps = 0;
+            updateSortingStats(0, 'Bereit');
+            renderSortingBars();
+        }
+
+        function updateSortingStats(gap = 0, statusText = 'Bereit') {
+            document.getElementById('sort-stat-comparisons').innerText = sortingComparisons;
+            document.getElementById('sort-stat-swaps').innerText = sortingSwaps;
+            document.getElementById('sort-stat-gap').innerText = gap > 0 ? gap : '-';
+            document.getElementById('sort-stat-status').innerText = statusText;
+        }
+
+        function renderSortingBars(highlightIndices = [], success = false) {
+            const container = document.getElementById('sorting-bars-container');
+            container.innerHTML = '';
+            
+            sortArray.forEach((val, idx) => {
+                const bar = document.createElement('div');
+                bar.style.height = `${val}%`;
+                
+                // Color states
+                let barColor = 'bg-indigo-600';
+                if (highlightIndices.includes(idx)) {
+                    barColor = 'bg-amber-400 scale-105';
+                } else if (success) {
+                    barColor = 'bg-emerald-500';
+                }
+                
+                bar.className = `flex-1 ${barColor} rounded-t-sm transition-all duration-150 flex items-end justify-center pb-2 text-[10px] font-bold text-white font-mono`;
+                bar.innerHTML = `<span class="hidden md:inline">${val}</span>`;
+                container.appendChild(bar);
+            });
+        }
+
+        // Helper async sleep
+        const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+        // Visual Algorithms runner
+        // STREAMING_CHUNK: Coding visual BubbleSort and ShellSort step functions...
+        async function startVisualSort() {
+            if (isSortingActive) return;
+            isSortingActive = true;
+            const algo = document.getElementById('select-sort-algo').value;
+
+            if (algo === 'bubble') {
+                await runVisualBubbleSort();
+            } else {
+                await runVisualShellSort();
+            }
+
+            isSortingActive = false;
+        }
+
+        async function runVisualBubbleSort() {
+            let len = sortArray.length;
+            updateSortingStats(0, 'BubbleSort läuft...');
+            
+            for (let i = 0; i < len; i++) {
+                for (let j = 0; j < len - 1 - i; j++) {
+                    // Highlight elements being compared
+                    renderSortingBars([j, j + 1]);
+                    sortingComparisons++;
+                    updateSortingStats(0, `Vergleiche Index ${j} und ${j+1}`);
+                    await sleep(200);
+
+                    if (sortArray[j] > sortArray[j + 1]) {
+                        // Swap
+                        let temp = sortArray[j];
+                        sortArray[j] = sortArray[j + 1];
+                        sortArray[j + 1] = temp;
+                        sortingSwaps++;
+                        updateSortingStats(0, 'Elemente getauscht');
+                        renderSortingBars([j, j + 1]);
+                        await sleep(200);
+                    }
+                }
+            }
+            renderSortingBars([], true);
+            updateSortingStats(0, 'Fertig sortiert!');
+            showNotification("Sortierung fertig", "Das Array wurde erfolgreich mittels BubbleSort sortiert.", "success");
+        }
+
+        async function runVisualShellSort() {
+            let n = sortArray.length;
+            updateSortingStats(0, 'ShellSort läuft...');
+
+            for (let gap = Math.floor(n / 2); gap > 0; gap = Math.floor(gap / 2)) {
+                updateSortingStats(gap, `Schrittweite (Gap): ${gap}`);
+                
+                for (let i = gap; i < n; i++) {
+                    let temp = sortArray[i];
+                    let j;
+                    
+                    for (j = i; j >= gap && sortArray[j - gap] > temp; j -= gap) {
+                        sortingComparisons++;
+                        sortingSwaps++;
+                        renderSortingBars([j, j - gap]);
+                        updateSortingStats(gap, `Füge Element in Gap-Teilarray ein`);
+                        await sleep(250);
+                        
+                        sortArray[j] = sortArray[j - gap];
+                    }
+                    sortingComparisons++; // Loop evaluation
+                    sortArray[j] = temp;
+                    renderSortingBars([j]);
+                    await sleep(250);
+                }
+            }
+            renderSortingBars([], true);
+            updateSortingStats(0, 'Fertig sortiert!');
+            showNotification("Sortierung fertig", "Das Array wurde erfolgreich mittels ShellSort sortiert.", "success");
+        }
+
+
+        // ==========================================
+        // 3. SEARCHING ALGORITHMS ENGINE
+        // ==========================================
+        // STREAMING_CHUNK: Designing search visualizer values arrays and callbacks...
+        let searchArrayUnsorted = [42, 12, 85, 33, 99, 57, 18, 62, 74, 5, 29, 91];
+        let searchArraySorted = [...searchArrayUnsorted].sort((a, b) => a - b);
+        let searchActiveArray = [];
+        let isSearchingActive = false;
+
+        function onSearchAlgoChange() {
+            const algo = document.getElementById('select-search-algo').value;
+            if (algo === 'linear_unsorted') {
+                searchActiveArray = [...searchArrayUnsorted];
+            } else {
+                searchActiveArray = [...searchArraySorted];
+            }
+            renderSearchArray();
+            resetSearchStats();
+        }
+
+        function resetSearchStats() {
+            document.getElementById('search-stat-steps').innerText = "0";
+            document.getElementById('search-stat-ratio').innerText = "-";
+            document.getElementById('search-stat-status').innerText = "Bereit";
+        }
+
+        function renderSearchArray(highlightIndices = [], targetIdx = -1, searchBoundaries = {}) {
+            const container = document.getElementById('search-array-container');
+            container.innerHTML = '';
+
+            searchActiveArray.forEach((val, idx) => {
+                const box = document.createElement('div');
+                
+                let boxClass = 'bg-slate-900 border-slate-800 text-slate-300';
+                
+                // Highlight boundaries for Binary Search
+                if (searchBoundaries.left !== undefined && searchBoundaries.right !== undefined) {
+                    if (idx < searchBoundaries.left || idx > searchBoundaries.right) {
+                        boxClass = 'bg-slate-950 border-slate-950 opacity-20 text-slate-600';
+                    }
+                }
+
+                // Active examination highlights
+                if (highlightIndices.includes(idx)) {
+                    boxClass = 'bg-amber-500 border-amber-400 text-slate-950 scale-110 font-bold';
+                }
+
+                // Match found
+                if (targetIdx === idx) {
+                    boxClass = 'bg-emerald-600 border-emerald-500 text-white scale-110 font-bold animate-pulse';
+                }
+
+                box.className = `w-12 h-12 border rounded-lg flex items-center justify-center font-mono text-sm transition-all duration-200 ${boxClass}`;
+                box.innerText = val;
+                container.appendChild(box);
+            });
+        }
+
+        // STREAMING_CHUNK: Coding step loops for Linear and Binary searches...
+        async function startVisualSearch() {
+            if (isSearchingActive) return;
+            isSearchingActive = true;
+
+            const targetVal = parseInt(document.getElementById('search-target-input').value);
+            if (isNaN(targetVal)) {
+                showNotification("Fehler", "Gib einen gültigen Zahlenwert zum Suchen ein.", "error");
+                isSearchingActive = false;
+                return;
+            }
+
+            const algo = document.getElementById('select-search-algo').value;
+            resetSearchStats();
+
+            if (algo.startsWith('linear')) {
+                await runVisualLinearSearch(targetVal);
+            } else {
+                await runVisualBinarySearch(targetVal);
+            }
+
+            isSearchingActive = false;
+        }
+
+        async function runVisualLinearSearch(target) {
+            let foundIdx = -1;
+            let steps = 0;
+            const status = document.getElementById('search-stat-status');
+            const stepsEl = document.getElementById('search-stat-steps');
+
+            for (let i = 0; i < searchActiveArray.length; i++) {
+                steps++;
+                stepsEl.innerText = steps;
+                status.innerText = `Prüfe Index ${i} (Wert: ${searchActiveArray[i]})`;
+                renderSearchArray([i]);
+                await sleep(350);
+
+                if (searchActiveArray[i] === target) {
+                    foundIdx = i;
+                    renderSearchArray([], i);
+                    status.innerText = `Gefunden an Index ${i}!`;
+                    showNotification("Wert gefunden!", `Die Zahl ${target} wurde am Index ${i} lokalisiert.`, "success");
+                    break;
+                }
+            }
+
+            if (foundIdx === -1) {
+                renderSearchArray();
+                status.innerText = "Wert nicht im Array!";
+                showNotification("Nicht gefunden", `Die Zahl ${target} existiert nicht im Datensatz.`, "error");
+            }
+        }
+
+        async function runVisualBinarySearch(target) {
+            let steps = 0;
+            let foundIdx = -1;
+            let left = 0;
+            let right = searchActiveArray.length - 1;
+            const status = document.getElementById('search-stat-status');
+            const stepsEl = document.getElementById('search-stat-steps');
+            const ratioEl = document.getElementById('search-stat-ratio');
+
+            while (left <= right) {
+                steps++;
+                stepsEl.innerText = steps;
+                let mid = Math.floor((left + right) / 2);
+                
+                status.innerText = `Teile Bereich. Mitte ist Index ${mid} (Wert: ${searchActiveArray[mid]})`;
+                renderSearchArray([mid], -1, { left, right });
+                await sleep(600);
+
+                if (searchActiveArray[mid] === target) {
+                    foundIdx = mid;
+                    renderSearchArray([], mid, { left, right });
+                    status.innerText = `Gefunden am Index ${mid}!`;
+                    
+                    // Show efficiency comparison log (Binary log2 n vs linear n)
+                    let linearEstSteps = searchActiveArray.indexOf(target) + 1;
+                    let speedup = (linearEstSteps / steps).toFixed(1);
+                    ratioEl.innerText = `${speedup}x schneller`;
+                    
+                    showNotification("Zielwert lokalisiert!", `Gefunden in nur ${steps} Schritten!`, "success");
+                    break;
+                }
+
+                if (searchActiveArray[mid] < target) {
+                    status.innerText = `${searchActiveArray[mid]} ist zu klein. Grenzen rücken nach rechts.`;
+                    left = mid + 1;
+                } else {
+                    status.innerText = `${searchActiveArray[mid]} ist zu groß. Grenzen rücken nach links.`;
+                    right = mid - 1;
+                }
+                
+                renderSearchArray([], -1, { left, right });
+                await sleep(600);
+            }
+
+            if (foundIdx === -1) {
+                renderSearchArray();
+                status.innerText = "Wert nicht im Array!";
+                showNotification("Nicht gefunden", `Die Zahl ${target} existiert nicht im geordneten Datensatz.`, "error");
+            }
+        }
+
+
+        // ==========================================
+        // 4. STRATEGIC CHALLENGE GAME: HR RECRUITING
+        // ==========================================
+        // STREAMING_CHUNK: Managing gamified HR puzzle state variables and event loops...
+        let activeCandidate = null;
+        let recruitingAssignments = { anna: null, ben: null, chris: null };
+
+        function selectCandidate(candidate) {
+            // Remove active select indicators
+            document.querySelectorAll('[id^="c-"]').forEach(btn => {
+                btn.className = "w-full bg-slate-900 border border-slate-800 rounded-lg py-3 px-4 text-sm font-semibold hover:border-indigo-500 transition-all flex justify-between items-center";
+            });
+
+            activeCandidate = candidate;
+            document.getElementById(`c-${candidate}`).className = "w-full bg-slate-900 border-2 border-indigo-500 rounded-lg py-3 px-4 text-sm font-semibold hover:border-indigo-500 transition-all flex justify-between items-center scale-[1.02] shadow-indigo-500/10 shadow-md text-white";
+            
+            document.getElementById('challenge-feedback-box').innerText = `${candidate.toUpperCase()} ausgewählt. Klicke jetzt rechts auf eine freie Stelle zur Zuweisung!`;
+        }
+
+        function assignToJob(job) {
+            if (!activeCandidate) {
+                document.getElementById('challenge-feedback-box').innerText = "⚠️ Fehler: Bitte wähle zuerst links einen Bewerber aus!";
+                return;
+            }
+
+            // Remove existing assignment of this job from anyone else
+            for (let c in recruitingAssignments) {
+                if (recruitingAssignments[c] === job) {
+                    recruitingAssignments[c] = null;
+                    document.getElementById(`badge-${c}`).innerText = "Unbesetzt";
+                    document.getElementById(`badge-${c}`).className = "text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded";
+                }
+            }
+
+            // Assign
+            recruitingAssignments[activeCandidate] = job;
+            
+            // Update candidate badge
+            document.getElementById(`badge-${activeCandidate}`).innerText = job.toUpperCase();
+            document.getElementById(`badge-${activeCandidate}`).className = "text-xs bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded border border-indigo-500/30";
+
+            // Update jobs badge UI
+            updateJobBadgesUI();
+
+            document.getElementById('challenge-feedback-box').innerText = `Zuweisung registriert: ${activeCandidate.toUpperCase()} vorläufig platziert in Abteilung: ${job.toUpperCase()}.`;
+            
+            // Remove selection border
+            document.getElementById(`c-${activeCandidate}`).className = "w-full bg-slate-900 border border-slate-800 rounded-lg py-3 px-4 text-sm font-semibold hover:border-indigo-500 transition-all flex justify-between items-center";
+            activeCandidate = null;
+        }
+
+        function updateJobBadgesUI() {
+            // Reset all
+            document.querySelectorAll('[id^="badge-j-"]').forEach(badge => {
+                badge.innerText = "Frei";
+                badge.className = "text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded";
+            });
+
+            // Set current
+            for (let c in recruitingAssignments) {
+                const job = recruitingAssignments[c];
+                if (job) {
+                    const badge = document.getElementById(`badge-j-${job}`);
+                    badge.innerText = c.toUpperCase();
+                    badge.className = "text-xs bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/30";
+                }
+            }
+        }
+
+        // STREAMING_CHUNK: Coding validation algorithm for the matching solution...
+        function checkRecruitingSolution() {
+            const feedback = document.getElementById('challenge-feedback-box');
+            
+            if (!recruitingAssignments.anna || !recruitingAssignments.ben || !recruitingAssignments.chris) {
+                feedback.innerText = "❌ Fehler: Nicht alle offenen Planstellen wurden besetzt! Jeder Bewerber muss vermittelt werden.";
+                showNotification("Inkomplette Lösung", "Bitte weise allen 3 Bewerbern eine Stelle zu.", "error");
+                return;
+            }
+
+            // Greedy evaluation check
+            if (recruitingAssignments.anna === 'webdev') {
+                feedback.innerText = "❌ Gierige Falle zugeschnappt! Du hast Anna (90%) gierig der WebDev-Stelle zugewiesen. Dadurch hatte Ben (der nur WebDev kann) keine freie Stelle mehr und wurde arbeitslos! Finde das globale Optimum.";
+                showNotification("Ben wurde arbeitslos!", "Das ist kein stabiles, perfektes Matching.", "error");
+                return;
+            }
+
+            // Incorrect skills evaluation
+            if (recruitingAssignments.ben !== 'webdev') {
+                feedback.innerText = "❌ Systemfehler: Ben wurde einer Stelle zugewiesen, für die er überhaupt nicht qualifiziert ist. Das Unternehmen verliert Kunden!";
+                showNotification("Qualifikation fehlt", "Ben kann ausschließlich die WebDev-Rolle besetzen.", "error");
+                return;
+            }
+
+            // Ideal System Configuration
+            if (recruitingAssignments.anna === 'marketing' && recruitingAssignments.ben === 'webdev' && recruitingAssignments.chris === 'sales') {
+                feedback.innerText = "🎉 PERFEKTES MATCHING GELÖST! Das ist das globale System-Optimum. Weil Anna 'zurückgesteckt' hat (Marketing mit 80% statt WebDev), konnten alle 3 Kandidaten stabil vermittelt werden. So arbeiten echte strategische Netzwerke!";
+                showNotification("Perfekt gelöst!", "Herausragende systemische Allokation!", "success");
+            } else {
+                feedback.innerText = "❌ Schlechte Passform: Einige Zuweisungen stimmen nicht mit den Talenten überein (z.B. Chris kann kein Marketing). Bitte versuche es noch einmal!";
+                showNotification("Falsche Zuweisung", "Überprüfe das Qualifikationsprofil der Bewerber.", "error");
+            }
+        }
+
+        function resetRecruitingChallenge() {
+            recruitingAssignments = { anna: null, ben: null, chris: null };
+            activeCandidate = null;
+
+            document.querySelectorAll('[id^="c-"]').forEach(btn => {
+                btn.className = "w-full bg-slate-900 border border-slate-800 rounded-lg py-3 px-4 text-sm font-semibold hover:border-indigo-500 transition-all flex justify-between items-center";
+            });
+            document.querySelectorAll('[id^="badge-"]').forEach(badge => {
+                badge.innerText = badge.id.startsWith('badge-j-') ? "Frei" : "Unbesetzt";
+                badge.className = "text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded";
+            });
+
+            document.getElementById('challenge-feedback-box').innerText = "Wähle links einen Bewerber aus, um von vorn zu beginnen!";
+            showNotification("Zurückgesetzt", "HR-Rätsel wurde in den Ausgangszustand versetzt.", "info");
+        }
+
+
+        // ==========================================
+        // 5. INITIALIZATION ON PAGE LOAD
+        // ==========================================
+        window.onload = function() {
+            // Setup Listen
+            updateListVisualizer();
+
+            // Setup Sortierung
+            generateRandomSortingArray();
+
+            // Setup Suchen
+            onSearchAlgoChange();
+        };
+    </script>
+</body>
+</html>
